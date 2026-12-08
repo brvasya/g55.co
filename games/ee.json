@@ -5,7 +5,8 @@
 "title": "Meow Sudoku",
 "iframe": "https://html5.gamedistribution.com/ee28b4127eec4c639799278a379e352e/",
 "categories": ["Puzzle", "Casual"],
-"creator": "Inlogic Software"
+"creator": "Inlogic Software",
+"description": "Meow Sudoku asks you to find a spot for every cat on a colorful grid. Each row, column and color needs exactly one cat, and no two cats can touch. Start by looking for a color with very few possible squares. Placing a cat there can rule out spots all the way across the board.\n\nIf you're stuck, a power-up can place a cat for you or show you which squares to cross off. Solve more boards to unlock new backgrounds."
 },
 {
 "id": "ee3aef476d4a484a810a8d871d2f91f7",
