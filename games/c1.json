@@ -5,7 +5,8 @@
 "title": "Territory Tiler",
 "iframe": "https://html5.gamedistribution.com/c1ce6cf4fafc4292814fb910c19d5b41/",
 "categories": ["Puzzle", "Casual"],
-"creator": "Oddberry Studios"
+"creator": "Oddberry Studios",
+"description": "Territory Tiler is a logic puzzle where you divide a grid into rectangles. Each rectangle must contain exactly one numbered clue. The number tells you how many cells the rectangle covers, including the cell with the clue.\n\nFor example, a 6 could fit in a strip six cells long or a rectangle two cells wide and three cells tall. Check whether either shape would cover another clue or leave a gap you can't fill. Drag to draw each rectangle and use Undo to try a different shape. You win when every cell belongs to exactly one rectangle."
 },
 {
 "id": "c1d77f81534f43ea96746726c7218a59",
