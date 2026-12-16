@@ -5,26 +5,17 @@ require_once 'common.php';
 $index = load_site_index();
 $categories = get_categories_sorted($index);
 
-if (!isset($_GET['id'])) {
+if (!isset($_GET['id'], $_GET['c'])) {
   header('Location: /', true, 302);
   exit;
 }
 
 $id = clean_slug($_GET['id']);
-$cid = isset($_GET['c']) ? clean_slug($_GET['c']) : '';
+$cid = clean_slug($_GET['c']);
 
-if ($id === '' || (isset($_GET['c']) && $cid === '')) {
+if ($id === '' || $cid === '') {
   header('Location: /', true, 302);
   exit;
-}
-
-if ($cid === '') {
-  foreach (load_all_games() as $game) {
-    if ($game['id'] === $id) {
-      $cid = category_id_from_name($game['categories'][0]);
-      break;
-    }
-  }
 }
 
 $cat = null;
@@ -86,7 +77,7 @@ $title = $pageTitle . ' ▶ Play Free Online';
 
 $desc = $page['description'] ?? '';
 $metaDesc = $desc;
-$canonical = 'https://g55.co/game.php?id=' . rawurlencode($id);
+$canonical = 'https://g55.co/game.php?id=' . rawurlencode($id) . '&c=' . rawurlencode($cid);
 $imageSrc = 'https://cdn.g55.co/' . $page['id'] . '.png';
 $iframeSrc = $page['iframe'] . '?gd_sdk_referrer_url=' . $canonical;
 
