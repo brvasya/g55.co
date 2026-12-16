@@ -79,7 +79,7 @@ $desc = $page['description'] ?? '';
 $metaDesc = $desc;
 $canonical = 'https://g55.co/game.php?id=' . rawurlencode($id) . '&c=' . rawurlencode($cid);
 $imageSrc = 'https://cdn.g55.co/' . $page['id'] . '.png';
-$iframeSrc = $page['iframe'] . '?gd_sdk_referrer_url=' . $canonical;
+$iframeSrc = $page['iframe'] . '?gd_sdk_referrer_url=' . rawurlencode($canonical);
 
 $h1 = $pageTitle;
 
