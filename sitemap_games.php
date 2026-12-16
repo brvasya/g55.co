@@ -20,15 +20,13 @@ $n = (int)$_GET['n'];
 $perSitemap = 10000;
 $pages = array_slice(load_all_games(), ($n - 1) * $perSitemap, $perSitemap);
 
-$today = date('Y-m-d');
-
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
 foreach ($pages as $p) {
-  $loc = $base . "/game.php?id=" . q($p['id']);
+  $loc = $base . "/game.php?id=" . q($p['id']) . "&c=" . category_id_from_name($p['categories'][0]);
 
-  echo "<url><loc>" . xml_e($loc) . "</loc><lastmod>" . xml_e($today) . "</lastmod></url>\n";
+  echo "<url><loc>" . xml_e($loc) . "</loc></url>\n";
 }
 
 echo "</urlset>\n";
