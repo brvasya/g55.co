@@ -627,11 +627,20 @@ main:has(> .game) {
 }
 
 .tower_r .thumbnail span {
+    flex-direction: column;
+    gap: 4px;
     margin: 0 6px 0 0;
 }
 
 .tower_r .thumbnail span::before {
     content: none;
+}
+
+.tower_r .thumbnail small {
+    color: var(--muted);
+    font-size: .8125rem;
+    font-weight: 400;
+    letter-spacing: 0;
 }
 
 ins.adsbygoogle[data-ad-status="unfilled"] {
