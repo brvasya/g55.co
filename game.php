@@ -24,7 +24,6 @@
 <iframe sandbox="allow-scripts allow-same-origin allow-pointer-lock" src="<?php echo h($iframeSrc); ?>" scrolling="no" allow="fullscreen"></iframe>
 </div>
 <aside class="tower_r">
-<div class="ads"><script async src="/js/336x280.js"></script></div>
 <div class="grid">
 <?php foreach ($similar as $p): ?>
 <a class="thumbnail" style="background-image: url(<?php echo h('https://cdn.g55.co/' . $p['id'] . '.png'); ?>);" href="/game.php?id=<?php echo rawurlencode($p['id']); ?>&c=<?php echo rawurlencode($cid); ?>"><span class="<?php echo rawurlencode($cid); ?>"><?php echo h($p['title']); ?></span></a>

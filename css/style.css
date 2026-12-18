@@ -634,14 +634,7 @@ main:has(> .game) {
     content: none;
 }
 
-.ads {
-    order: 1;
-    max-width: 100%;
-    line-height: 0;
-    align-self: center;
-}
-
-.ads:not(:has(ins)), .ads:has(ins[data-ad-status="unfilled"]), ins.adsbygoogle[data-ad-status="unfilled"] {
+ins.adsbygoogle[data-ad-status="unfilled"] {
     display: none !important;
 }
 
@@ -805,10 +798,6 @@ footer div:last-child {
     .game .description p {
         font-size: .94rem;
         margin-top: 18px;
-    }
-
-    .tower_r .ads {
-        display: none;
     }
 
     .pagination {
