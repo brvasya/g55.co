@@ -26,7 +26,7 @@
 <aside class="tower_r">
 <div class="grid">
 <?php foreach ($similar as $p): ?>
-<a class="thumbnail" style="background-image: url(<?php echo h('https://cdn.g55.co/' . $p['id'] . '.png'); ?>);" href="/game.php?id=<?php echo rawurlencode($p['id']); ?>&c=<?php echo rawurlencode($cid); ?>"><span class="<?php echo rawurlencode($cid); ?>"><?php echo h($p['title']); ?><?php if (!empty($page['creator'])): ?><small> by <?php echo h($page['creator']); ?></small><?php endif; ?></span></a>
+<a class="thumbnail" style="background-image: url(<?php echo h('https://cdn.g55.co/' . $p['id'] . '.png'); ?>);" href="/game.php?id=<?php echo rawurlencode($p['id']); ?>&c=<?php echo rawurlencode($cid); ?>"><span class="<?php echo rawurlencode($cid); ?>"><?php echo h($p['title']); ?><?php if (!empty($p['creator'])): ?><small> by <?php echo h($p['creator']); ?></small><?php endif; ?></span></a>
 <?php endforeach; ?>
 </div>
 <a class="tag <?php echo rawurlencode($cid); ?>" href="/?c=<?php echo rawurlencode($cid); ?>">More <?php echo h($cat['name']); ?> Games</a>
