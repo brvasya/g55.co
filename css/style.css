@@ -84,10 +84,10 @@ header {
     position: sticky;
     top: 0;
     z-index: 10;
-    background: rgb(16 16 20 / 96%);
+    background: rgb(16 16 20 / 90%);
     border-bottom: 1px solid #ffffff12;
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(48px);
+    backdrop-filter: blur(48px);
 }
 
 .logo {
