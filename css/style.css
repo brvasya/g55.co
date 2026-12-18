@@ -190,10 +190,16 @@ header .install {
     flex: none;
     padding: 0 15px;
     min-height: 38px;
-    border: 1px solid #ffffff47;
-    color: var(--text);
+    background-color: var(--accent);
+    color: var(--ink);
+    font-weight: 700;
     white-space: nowrap;
     --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4'/%3E%3C/svg%3E");
+}
+
+header .install:is(:hover, :focus-visible) {
+    background-color: #60ceff;
+    color: var(--ink);
 }
 
 .categories, .series {
@@ -256,7 +262,7 @@ header .install {
     color: #fff;
 }
 
-.categories .tag:hover::before, .tag:focus-visible::before {
+.categories .tag:is(:hover, :focus-visible)::before {
     color: var(--accent);
 }
 
@@ -504,6 +510,7 @@ header .install::before {
 
 main:has(> .game) {
     display: grid;
+    padding-top: clamp(16px, 1.75vw, 28px);
     align-content: start;
     grid-template-columns: minmax(0, 1fr) 336px;
     grid-template-rows: auto auto auto minmax(min-content, 1fr);
@@ -511,7 +518,7 @@ main:has(> .game) {
 }
 
 .game h1 {
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
     align-self: center;
     padding-right: 60px;
     font-size: clamp(1.55rem, 2.45vw, 2.65rem);
@@ -528,30 +535,34 @@ main:has(> .game) {
 }
 
 .fullscreen {
-    grid-area: 1 / 1;
+    grid-area: 2 / 1;
     place-self: center end;
     position: relative;
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
-    background: var(--accent);
+    background-color: var(--panel);
+    border: 1px solid var(--line);
     border-radius: 9px;
+    transition: background-color .16s, border-color .16s;
     --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4'/%3E%3C/svg%3E");
 }
 
 .fullscreen::before {
-    color: var(--ink);
+    color: var(--text);
     width: 21px;
 }
 
-.fullscreen:hover {
-    background-color: #60ceff;
+.fullscreen:is(:hover, :focus-visible) {
+    background-color: var(--raised);
+    border-color: #ffffff62;
+    outline-color: var(--text);
 }
 
 .embed iframe {
     display: block;
-    grid-area: 2 / 1;
+    grid-area: 1 / 1;
     width: 100%;
     min-width: 0;
     height: auto;
@@ -559,7 +570,7 @@ main:has(> .game) {
     min-height: min(390px, 60svh);
     align-self: start;
     max-height: calc(100svh - var(--bar) - 24px);
-    margin-top: 22px;
+    margin-bottom: 22px;
     background-color: #08080a;
     border: 0;
     border-radius: 17px;
@@ -815,7 +826,7 @@ footer div:last-child {
 
     .embed iframe {
         min-height: min(42svh, 280px);
-        margin-top: 18px;
+        margin-bottom: 18px;
         border-radius: 13px;
     }
 
@@ -937,7 +948,7 @@ footer div:last-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .thumbnail, .thumbnail::before, .tag, .tag::before, .thumbnail > span::before {
+    .thumbnail, .thumbnail::before, .tag, .tag::before, .thumbnail > span::before, .fullscreen {
         transition: none;
     }
 }
