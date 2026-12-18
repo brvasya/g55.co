@@ -77,7 +77,6 @@ header, body > nav {
     align-items: center;
     gap: 16px;
     padding-inline: var(--edge);
-    background: var(--ink);
 }
 
 header {
@@ -109,7 +108,7 @@ header > .gcse-searchbox-only:empty {
     display: none;
 }
 
-header .gsc-control-cse, header .gsc-input-box, header .gsc-search-button-v2 {
+header .gsc-input-box {
     padding: 0 !important;
     border: 0 !important;
     background: transparent !important;
@@ -158,18 +157,6 @@ header input.gsc-input {
     font: 400 1rem/1.4 Inter, Roboto, Arial, sans-serif !important;
 }
 
-header .gsc-search-button-v2 {
-    width: 34px;
-    height: 34px;
-    cursor: pointer;
-}
-
-header .gsc-search-button-v2 svg {
-    width: 17px;
-    height: 17px;
-    fill: #dddde4;
-}
-
 .tag {
     display: inline-flex;
     gap: 9px;
@@ -180,7 +167,6 @@ header .gsc-search-button-v2 svg {
     font-size: .9rem;
     font-weight: 500;
     line-height: 1.35;
-    background: none;
     color: #dedee5;
     transition: background-color .16s, color .16s, border-color .16s;
 }
@@ -199,7 +185,6 @@ header .install {
 
 header .install:is(:hover, :focus-visible) {
     background-color: #60ceff;
-    color: var(--ink);
 }
 
 .categories, .series {
@@ -256,7 +241,7 @@ header .install:is(:hover, :focus-visible) {
     outline-offset: -2px;
 }
 
-.tag:is(:hover, :focus-visible) {
+:where(.categories, .series, .pagination) .tag:is(:hover, :focus-visible) {
     background-color: #ffffff12;
     border-color: #ffffff62;
     color: #fff;
@@ -304,19 +289,16 @@ header .install:is(:hover, :focus-visible) {
             position: sticky;
             top: 0;
             z-index: 11;
-            min-width: 0;
             grid-row: 1;
             grid-column: 3;
             margin-inline: clamp(14px, 2vw, 36px);
             padding: 0;
-            background: transparent;
         }
     }
 }
 
 main {
     flex: 1;
-    min-width: 0;
     margin-inline: var(--gutter);
     padding-top: clamp(32px, 3.2vw, 56px);
 }
@@ -355,10 +337,8 @@ main {
     flex-direction: column;
     padding: 9px;
     border-radius: 19px;
-    color: var(--text);
     background-color: var(--panel);
     background-size: 0 0;
-    background-repeat: no-repeat;
     box-shadow: inset 0 0 0 1px #ffffff07;
     transition: background-color .2s, box-shadow .2s;
 }
@@ -386,7 +366,6 @@ main {
     letter-spacing: -.022em;
     font-weight: 700;
     overflow-wrap: anywhere;
-    background: none;
 }
 
 @media (hover: hover) {
@@ -404,24 +383,31 @@ main {
     color: var(--accent);
 }
 
-.tag::before, .description.c h1::before, .thumbnail > span::before, .fullscreen::before {
+header .install::before, .categories .tag::before, .tower_r > .tag::before,
+.description.c h1::before, .thumbnail > span::before, .fullscreen::before {
     content: "";
     display: block;
     flex: none;
-    width: 1.28em;
     aspect-ratio: 1;
-    color: #bcbcc6;
     background-color: currentColor;
     -webkit-mask: var(--symbol) center / contain no-repeat;
     mask: var(--symbol) center / contain no-repeat;
+}
+
+.categories .tag::before, .thumbnail > span::before {
     transition: color .16s;
+}
+
+.categories .tag::before {
+    width: 1.28em;
+    color: #bcbcc6;
 }
 
 header .install::before {
     display: inline-block;
+    width: 1.28em;
     margin-right: 8px;
     vertical-align: -.24em;
-    color: inherit;
 }
 
 .description.c h1::before {
@@ -436,25 +422,24 @@ header .install::before {
 }
 
 .pagination, .series {
-    gap: 10px;
     flex-wrap: wrap;
-    margin-top: 22px;
 }
 
 .pagination {
     display: flex;
     justify-content: space-between;
-    align-items: stretch;
+    gap: 10px;
+    margin-top: 22px;
 }
 
 .pagination .tag, .series .tag {
-    padding: 11px 16px;
     border: 1px solid var(--line);
     overflow-wrap: anywhere;
     text-align: center;
 }
 
 .pagination .tag {
+    padding: 11px 16px;
     background-color: var(--panel);
     max-width: calc(50% - 5px);
     letter-spacing: -.01em;
@@ -466,10 +451,6 @@ header .install::before {
 
 .pagination .tag:hover {
     background-color: var(--raised);
-}
-
-.pagination .tag::before, .series .tag::before {
-    content: none;
 }
 
 .cluster {
@@ -486,7 +467,6 @@ header .install::before {
 }
 
 .series {
-    margin-top: 0;
     gap: 8px;
 }
 
@@ -497,11 +477,6 @@ header .install::before {
 .series .tag {
     max-width: 100%;
     font-size: .875rem;
-    padding: 9px 13px;
-}
-
-.description.c, .game .description, .categories .tag, .tower_r > .tag {
-    background-image: none;
 }
 
 .game, .game .description, .game .embed {
@@ -537,7 +512,6 @@ main:has(> .game) {
 .fullscreen {
     grid-area: 2 / 1;
     place-self: center end;
-    position: relative;
     display: grid;
     place-items: center;
     width: 44px;
@@ -627,7 +601,6 @@ main:has(> .game) {
 }
 
 .tower_r > .tag:is(:hover, :focus-visible) {
-    background-color: transparent;
     color: var(--accent);
 }
 
@@ -739,7 +712,6 @@ footer div:last-child {
     }
 
     header {
-        display: flex;
         flex-wrap: wrap;
         gap: 10px;
         padding: 10px var(--edge);
@@ -756,14 +728,11 @@ footer div:last-child {
     }
 
     header .install {
-        margin-left: 0;
         padding-inline: 11px;
         font-size: .84rem;
     }
 
     body > nav {
-        position: static;
-        margin: 0;
         padding: 0;
         border-bottom: 1px solid #ffffff0e;
     }
@@ -869,7 +838,6 @@ footer div:last-child {
 
     .tower_r .thumbnail::before {
         width: 100%;
-        display: block;
     }
 
     .tower_r .thumbnail span {
@@ -936,7 +904,7 @@ footer div:last-child {
         scroll-padding-top: 0;
     }
 
-    header, body > nav, header:first-child + nav {
+    header, header:first-child + nav {
         position: static;
     }
 
@@ -948,7 +916,7 @@ footer div:last-child {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .thumbnail, .thumbnail::before, .tag, .tag::before, .thumbnail > span::before, .fullscreen {
+    .thumbnail, .thumbnail::before, .tag, .categories .tag::before, .thumbnail > span::before, .fullscreen {
         transition: none;
     }
 }
