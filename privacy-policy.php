@@ -2,21 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Privacy Policy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy &amp; Contact | G55.CO</title>
 <meta name="robots" content="noindex, follow">
+<link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
+<main class="description policy">
 
-<h1>Privacy Policy</h1>
+<h1>Privacy &amp; Contact</h1>
+
+<p>
+For questions about G55.CO or your privacy, email <a href="mailto:crazygames888@gmail.com">crazygames888@gmail.com</a>.
+</p>
+
+<h2>Privacy Policy</h2>
 
 <p>
 At G55.CO, accessible from https://g55.co, the privacy of our visitors is one of our main priorities.
 This Privacy Policy document explains what information is collected and how it is used.
-</p>
-
-<p>
-If you have additional questions or require more information about our Privacy Policy,
-please contact us through the Contact Us page.
 </p>
 
 <h2>Information We Collect</h2>
@@ -89,5 +93,6 @@ This policy does not apply to any information collected offline or via channels 
 By using our website, you hereby consent to our Privacy Policy and agree to its terms.
 </p>
 
+</main>
 </body>
 </html>
