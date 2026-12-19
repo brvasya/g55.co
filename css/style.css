@@ -466,7 +466,7 @@ header .install::before {
     margin-bottom: 18px;
 }
 
-.cluster h2 a:hover, footer a:hover {
+.game h1 a:hover, .cluster h2 a:hover, footer a:hover {
     color: var(--accent);
 }
 
