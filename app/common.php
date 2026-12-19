@@ -218,13 +218,6 @@ function build_game_series_clusters(array $pages): array {
     return array_values($clusters);
 }
 
-function keep_multi_game_clusters(array $clusters): array {
-    return array_values(array_filter(
-        $clusters,
-        fn($group) => count($group) >= 2
-    ));
-}
-
 function find_game_cluster_for_page(array $clusters, string $pageId): array {
     foreach ($clusters as $cluster) {
         foreach ($cluster as $page) {
@@ -302,7 +295,7 @@ function build_creator_clusters(array $pages): array {
         $clusters[strtolower($creator)][] = $page;
     }
 
-    return keep_multi_game_clusters($clusters);
+    return array_values($clusters);
 }
 
 function find_game_cluster_for_creator(array $clusters, string $creator): array {
