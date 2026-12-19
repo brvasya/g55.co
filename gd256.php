@@ -269,7 +269,7 @@ function image_from_bytes(string $bytes): array {
     return [$im, "ok"];
 }
 
-function resize_to_png($srcIm, int $dstW, int $dstH, string $outPath): array {
+function resize_to_webp($srcIm, int $dstW, int $dstH, string $outPath): array {
     $srcW = imagesx($srcIm);
     $srcH = imagesy($srcIm);
 
@@ -297,10 +297,10 @@ function resize_to_png($srcIm, int $dstW, int $dstH, string $outPath): array {
         }
     }
 
-    $saved = @imagepng($dstIm, $outPath, 6);
+    $saved = function_exists('imagewebp') && @imagewebp($dstIm, $outPath, 85);
     imagedestroy($dstIm);
 
-    if (!$saved) return [false, "png_save_failed"];
+    if (!$saved || !@filesize($outPath)) return [false, "webp_save_failed"];
 
     return [true, "ok"];
 }
@@ -612,7 +612,7 @@ foreach ($items as $item) {
     if ($iframe === '') continue;
 
     $categories = pick_categories($item);
-    $outPath = rtrim($cdnDir, '/') . '/' . $id . '.png';
+    $outPath = rtrim($cdnDir, '/') . '/' . $id . '.webp';
     $thumbnailExists = is_file($outPath) && filesize($outPath) > 0;
     $assetUrl = pick_asset_512x384($item);
 
@@ -653,7 +653,7 @@ foreach ($items as $item) {
             continue;
         }
 
-        list($okSave, $st3) = resize_to_png($srcIm, $thumbW, $thumbH, $outPath);
+        list($okSave, $st3) = resize_to_webp($srcIm, $thumbW, $thumbH, $outPath);
         imagedestroy($srcIm);
 
         if (!$okSave) {
