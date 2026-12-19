@@ -568,7 +568,7 @@ main:has(> .game) {
     line-height: 1.7;
 }
 
-.game + .pagination {
+.game ~ .pagination {
     grid-area: 4 / 1;
     align-self: start;
 }
