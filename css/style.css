@@ -1,5 +1,6 @@
 :root {
     --ink: #101014;
+    --footer: #18181c;
     --panel: #1d1d21;
     --raised: #29292e;
     --text: #f5f5f7;
@@ -671,7 +672,8 @@ footer {
     gap: 12px;
     margin-top: 42px;
     padding-inline: var(--gutter);
-    background: #18181c;
+    background: var(--footer);
+    box-shadow: 0 100vmax 0 100vmax var(--footer);
     border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: .875rem;
