@@ -136,7 +136,7 @@ if ($hasCreator || $hasC) {
     $gridItems[] = [
       'id' => $p['id'],
       'title' => $p['title'],
-      'image' => 'https://cdn.g55.co/' . $p['id'] . '.png',
+      'image' => '/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp',
       'category' => $hasCreator ? category_id_from_name($p['categories'][0]) : $cid,
     ];
   }
@@ -163,7 +163,7 @@ if ($hasCreator || $hasC) {
     $gridItems[] = [
       'id' => $p['id'],
       'title' => $p['title'],
-      'image' => 'https://cdn.g55.co/' . $p['id'] . '.png',
+      'image' => '/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp',
       'category' => category_id_from_name($p['categories'][0]),
     ];
   }
