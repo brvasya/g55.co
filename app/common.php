@@ -1,5 +1,4 @@
 <?php
-// app/common.php
 
 function h(string $s): string {
   return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
@@ -35,8 +34,7 @@ function category_id_from_name(string $name): string {
 }
 
 function compare_games_by_published(array $a, array $b): int {
-  // UTC timestamps from the first archive commit. Undated games sort last.
-  return strcmp($b['published'] ?? '', $a['published'] ?? '')
+  return strcmp($b['published'], $a['published'])
       ?: strcmp($a['id'], $b['id']);
 }
 
@@ -222,7 +220,6 @@ function build_game_series_clusters(array $pages): array {
         }
     }
 
-    // The second pass can append a newer game to an older series.
     foreach (array_keys($clusters) as $key) {
         usort($clusters[$key], 'compare_games_by_published');
     }
