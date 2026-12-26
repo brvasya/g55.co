@@ -1,6 +1,14 @@
 {
 "pages": [
 {
+"id": "5d1ae546ea312c58ddc35cc4d2fa22d4",
+"title": "Crownleaf Gambit",
+"iframe": "https://games.g55.co/crownleaf-gambit/",
+"categories": ["Boardgames"],
+"creator": "G55.CO",
+"description": "Crownleaf Gambit is a chess puzzle where a little fox borrows the move of every piece it captures. Take a bishop and your next jump must follow a diagonal. Grab a rook and you can slide along a row or column. A knight can leap over pieces that would block a slide. The gold squares show your choices, but only one sequence clears the board and leaves the crown for last. Solve all 15 boards without hints or undo to earn 45 stars. In Crown Rush, you get 90 seconds to collect five crowns on a fresh set of boards."
+},
+{
 "id": "5d695e7a099a4859ae3b4db27df62d2b",
 "title": "CatDoku",
 "iframe": "https://html5.gamedistribution.com/5d695e7a099a4859ae3b4db27df62d2b/",
