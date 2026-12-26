@@ -34,6 +34,12 @@ function category_id_from_name(string $name): string {
   return trim((string)$id, '-');
 }
 
+function compare_games_by_published(array $a, array $b): int {
+  // UTC timestamps from the first archive commit. Undated games sort last.
+  return strcmp($b['published'] ?? '', $a['published'] ?? '')
+      ?: strcmp($a['id'], $b['id']);
+}
+
 function load_all_games(): array {
   static $games = null;
 
@@ -73,6 +79,7 @@ function load_all_games(): array {
     }
   }
 
+  usort($games, 'compare_games_by_published');
   return $games;
 }
 
@@ -213,6 +220,11 @@ function build_game_series_clusters(array $pages): array {
             $page['_series_key'] = $key;
             $clusters[$key][] = $page;
         }
+    }
+
+    // The second pass can append a newer game to an older series.
+    foreach (array_keys($clusters) as $key) {
+        usort($clusters[$key], 'compare_games_by_published');
     }
 
     return array_values($clusters);

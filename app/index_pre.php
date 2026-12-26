@@ -153,13 +153,8 @@ if ($hasCreator || $hasC) {
   $allGames = load_all_games();
   $totalCount = count($allGames);
   $gridItems = [];
-  $lastShard = '';
 
-  foreach ($allGames as $p) {
-    $shard = substr($p['id'], 0, 2);
-    if ($shard === $lastShard) continue;
-    $lastShard = $shard;
-
+  foreach (array_slice($allGames, 0, 64) as $p) {
     $gridItems[] = [
       'id' => $p['id'],
       'title' => $p['title'],
