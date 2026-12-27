@@ -46,6 +46,10 @@ function category_url(string $cid, ?int $p = null, string $seriesKey = '', strin
   return $url;
 }
 
+function homepage_url(int $page): string {
+  return 'https://g55.co/' . ($page > 1 ? '?p=' . $page : '');
+}
+
 $hasC = isset($_GET['c']);
 $hasCreator = isset($_GET['by']);
 $seriesCategories = [];
@@ -149,11 +153,15 @@ if ($hasCreator || $hasC) {
   $metaDesc = strip_tags($desc);
 
 } else {
-  $allGames = load_all_games();
-  $totalCount = count($allGames);
-  $gridItems = [];
+  $pager = category_pages_pagination(load_all_games(), 64, 'p');
+  $pageNum = $pager['page'];
+  $totalCount = $pager['total_items'];
+  $canonical = homepage_url($pageNum);
+  $prevUrl = $pager['has_prev'] ? homepage_url($pageNum - 1) : null;
+  $nextUrl = $pager['has_next'] ? homepage_url($pageNum + 1) : null;
 
-  foreach (array_slice($allGames, 0, 64) as $p) {
+  $gridItems = [];
+  foreach ($pager['items'] as $p) {
     $gridItems[] = [
       'id' => $p['id'],
       'title' => $p['title'],
@@ -163,9 +171,9 @@ if ($hasCreator || $hasC) {
   }
 
   $h1 = ($totalCount > 0 ? number_format($totalCount) . ' ' : '') . $site['title'];
+  if ($pageNum > 1) $h1 .= ' Page ' . $pageNum;
   $desc = $site['description'];
 
   $title = $h1 . ' ▶ Play Now';
   $metaDesc = strip_tags($desc);
-  $canonical = 'https://g55.co/';
 }
