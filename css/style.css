@@ -562,6 +562,70 @@ main:has(> .game) {
     max-height: none;
 }
 
+/* In-page fullscreen for browsers without iframe.requestFullscreen(). */
+html.game-expanded, .game-expanded body {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+.game-expanded body {
+    position: fixed;
+    inset: 0;
+    visibility: hidden;
+}
+
+.game-expanded .game .embed {
+    display: grid;
+    grid-template: minmax(0, 1fr) 56px / minmax(0, 1fr);
+    position: fixed;
+    inset: 0;
+    z-index: 12;
+    box-sizing: border-box;
+    height: 100dvh;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    visibility: visible;
+    background: var(--ink);
+}
+
+.game-expanded .embed iframe {
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 0;
+}
+
+.game-expanded .fullscreen {
+    place-self: center;
+    --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6'/%3E%3C/svg%3E");
+}
+
+@media (orientation: portrait) {
+    .game-expanded .fullscreen {
+        display: flex;
+        width: auto;
+        padding-inline: 14px;
+        gap: 8px;
+    }
+
+    .game-expanded .fullscreen::after {
+        content: attr(title);
+    }
+}
+
+@media (orientation: landscape) {
+    .game-expanded .game .embed {
+        grid-template: minmax(0, 1fr) / minmax(0, 1fr) 56px;
+    }
+
+    .game-expanded .fullscreen {
+        grid-area: 1 / 2;
+        place-self: start center;
+        margin-top: 6px;
+    }
+}
+
 .game .description p {
     grid-area: 3 / 1;
     white-space: pre-line;
