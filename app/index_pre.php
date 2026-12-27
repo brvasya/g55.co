@@ -121,7 +121,7 @@ if ($hasCreator || $hasC) {
     }
   }
 
-  $pager = category_pages_pagination($displayPages, 64, 'p');
+  $pager = category_pages_pagination($displayPages);
   $pageNum = $pager['page'];
 
   if ($hasCreator) {
@@ -153,7 +153,7 @@ if ($hasCreator || $hasC) {
   $metaDesc = strip_tags($desc);
 
 } else {
-  $pager = category_pages_pagination(load_all_games(), 64, 'p');
+  $pager = category_pages_pagination(load_all_games());
   $pageNum = $pager['page'];
   $totalCount = $pager['total_items'];
   $canonical = homepage_url($pageNum);
