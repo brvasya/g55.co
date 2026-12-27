@@ -328,7 +328,6 @@ main {
 
 .description.c p {
     max-width: 80ch;
-    text-wrap: balance;
 }
 
 .grid {
