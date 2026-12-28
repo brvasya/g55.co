@@ -16,7 +16,6 @@ $page = null;
 foreach ($allGames as $i => $game) {
   if ($game['id'] === $id) {
     $page = $game;
-    $gameIndex = $i;
     $prevPage = $allGames[$i - 1] ?? null;
     $nextPage = $allGames[$i + 1] ?? null;
     break;
@@ -28,10 +27,7 @@ if ($page === null) {
   exit;
 }
 
-// Center seven homepage entries on the current game, shifting at either end.
-$sidebarStart = max(0, min($gameIndex - 3, count($allGames) - 7));
-$sidebarGames = array_slice($allGames, $sidebarStart, 7);
-array_splice($sidebarGames, $gameIndex - $sidebarStart, 1);
+$sidebarGames = cluster_neighbor_links($allGames, $id, 6);
 
 // Category styling and recommendations come from the game's metadata.
 $cid = category_id_from_name($page['categories'][0] ?? '');
