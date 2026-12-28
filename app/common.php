@@ -184,51 +184,43 @@ function normalize_game_series_title(string $title): string {
     return preg_replace('/\s+/', ' ', $title);
 }
 
-function detect_game_series_key(string $title): string {
-    $words = array_values(array_filter(explode(' ', normalize_game_series_title($title))));
-    return $words[0] ?? '';
-}
-
 function build_game_series_clusters(array $pages): array {
-    $clusters = [];
+    $groups = [];
 
     foreach ($pages as $page) {
-        $key = detect_game_series_key($page['title']);
-
-        if ($key === '') {
+        $base = trim(preg_replace('/\s+/u', ' ', $page['title']));
+        if ($base === '') {
             continue;
         }
 
-        $page['_series_key'] = $key;
-        $clusters[$key][] = $page;
-    }
-
-    $clusters = array_filter(
-        $clusters,
-        fn($group) => count($group) >= 2
-    );
-
-    foreach ($pages as $page) {
-        $firstKey = detect_game_series_key($page['title']);
-        $words = array_unique(array_filter(
-            explode(' ', normalize_game_series_title($page['title']))
-        ));
-
-        foreach ($words as $key) {
-            if ($key === $firstKey || !isset($clusters[$key])) {
-                continue;
-            }
-
-            $page['_series_key'] = $key;
-            $clusters[$key][] = $page;
+        // The unnumbered original is installment 1. Only a final, separate 2–99 counts.
+        $number = 1;
+        if (preg_match('/^(.+) ([2-9]|[1-9][0-9])$/', $base, $match)) {
+            $base = $match[1];
+            $number = (int)$match[2];
         }
+
+        $name = strtolower($base);
+        $groups[$name]['titles'][$number] = $base;
+        $groups[$name]['pages'][] = $page;
     }
 
-    foreach (array_keys($clusters) as $key) {
-        usort($clusters[$key], 'compare_games_by_published');
+    $clusters = [];
+    foreach ($groups as $group) {
+        $titles = $group['titles'];
+        if (count($titles) < 2) {
+            continue;
+        }
+
+        // Prefer the original spelling, otherwise use the earliest installment number.
+        $title = $titles[min(array_keys($titles))];
+        $cluster = $group['pages'];
+        usort($cluster, 'compare_games_by_published');
+        $cluster[0]['_series_title'] = $title;
+        $clusters[] = $cluster;
     }
 
-    return array_values($clusters);
+    return $clusters;
 }
 
 function find_game_cluster_for_page(array $clusters, string $pageId): array {
@@ -243,23 +235,43 @@ function find_game_cluster_for_page(array $clusters, string $pageId): array {
     return [];
 }
 
-function cluster_links_except_current(array $cluster, string $pageId): array {
-    return array_values(array_filter(
+function cluster_neighbor_links(array $cluster, string $pageId, int $limit): array {
+    $links = array_values(array_filter(
         $cluster,
         fn($page) => ($page['id'] ?? '') !== $pageId
     ));
+
+    if (count($links) <= $limit) {
+        return $links;
+    }
+
+    // The original index splits the remaining links into newer and older games.
+    $index = array_search($pageId, array_column($cluster, 'id'), true);
+    $start = max(0, min($index - intdiv($limit, 2), count($links) - $limit));
+    return array_slice($links, $start, $limit);
 }
 
 function series_cluster_key(array $cluster): string {
-    return (string)($cluster[0]['_series_key'] ?? '');
+    // Distinguish literal hyphens from word separators in full-title URLs.
+    return strtr(strtolower(series_cluster_title($cluster)), ['~' => '~~', '-' => '~-', ' ' => '-']);
 }
 
 function series_cluster_title(array $cluster): string {
-    return ucwords(series_cluster_key($cluster));
+    return (string)($cluster[0]['_series_title'] ?? '');
+}
+
+function series_heading_name(string $title, string $category): string {
+    $seriesName = trim(normalize_game_series_title($title));
+    $categoryName = trim(normalize_game_series_title($category));
+    if ($categoryName === $seriesName || strpos($categoryName, $seriesName . ' ') === 0) {
+        return $category;
+    }
+
+    return $title . ' ' . $category;
 }
 
 function find_game_cluster_for_series_key(array $clusters, string $seriesKey): array {
-    $seriesKey = detect_game_series_key($seriesKey);
+    $seriesKey = strtolower(trim($seriesKey));
 
     if ($seriesKey === '') {
         return [];

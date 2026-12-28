@@ -108,17 +108,9 @@ if ($hasCreator || $hasC) {
       $displayPages = $activeSeriesCluster;
     }
 
-    $headingName = $cat['name'];
-
-    if ($activeSeriesTitle !== '') {
-      $normalizedCategoryName = normalize_game_series_title($cat['name']);
-      $seriesAlreadyInCategoryName = $normalizedCategoryName === $activeSeriesKey
-        || strpos($normalizedCategoryName, $activeSeriesKey . ' ') === 0;
-
-      if (!$seriesAlreadyInCategoryName) {
-        $headingName = $activeSeriesTitle . ' ' . $headingName;
-      }
-    }
+    $headingName = $activeSeriesTitle !== ''
+      ? series_heading_name($activeSeriesTitle, $cat['name'])
+      : $cat['name'];
   }
 
   $pager = category_pages_pagination($displayPages);
@@ -145,11 +137,13 @@ if ($hasCreator || $hasC) {
   }
 
   $count = $pager['total_items'];
-  $h1 = ($count > 0 ? number_format($count) . ' ' : '') . $headingName . ' Games';
-  if ($pageNum > 1) $h1 .= ' Page ' . $pageNum;
+  $prefix = $count > 0 ? number_format($count) . ' ' : '';
+  $suffix = ' Games' . ($pageNum > 1 ? ' Page ' . $pageNum : '');
+  $visibleName = $activeSeriesTitle !== '' ? $activeSeriesTitle : $headingName;
+  $h1 = $prefix . $visibleName . $suffix;
 
   $desc = 'Play free ' . $headingName . ' games online on G55.CO.';
-  $title = $h1 . ' ▶ Play Free Online';
+  $title = $prefix . $headingName . $suffix . ' ▶ Play Free Online';
   $metaDesc = strip_tags($desc);
 
 } else {

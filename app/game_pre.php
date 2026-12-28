@@ -46,33 +46,14 @@ $pages = $cat['pages'];
 $seriesClusters = build_game_series_clusters($pages);
 $seriesCategories = build_game_series_categories($seriesClusters, $cid);
 $currentSeriesCluster = find_game_cluster_for_page($seriesClusters, $page['id']);
-$currentSeriesTitle = '';
+$currentSeriesTitle = series_cluster_title($currentSeriesCluster);
 
-if ($currentSeriesCluster) {
-  $currentSeriesKey = series_cluster_key($currentSeriesCluster);
-  $normalizedCategoryName = normalize_game_series_title($cat['name']);
-  $seriesAlreadyInCategoryName = $normalizedCategoryName === $currentSeriesKey
-    || strpos($normalizedCategoryName, $currentSeriesKey . ' ') === 0;
-
-  $currentSeriesTitle = $seriesAlreadyInCategoryName
-    ? $cat['name']
-    : series_cluster_title($currentSeriesCluster) . ' ' . $cat['name'];
-}
-
-$seriesLinks = cluster_links_except_current($currentSeriesCluster, $page['id']);
+$seriesLinks = cluster_neighbor_links($currentSeriesCluster, $page['id'], 12);
 
 $creatorClusters = build_creator_clusters($pages);
 $currentCreatorCluster = find_game_cluster_for_page($creatorClusters, $page['id']);
 $currentCreatorTitle = $currentCreatorCluster ? trim((string)($page['creator'] ?? '')) : '';
-$creatorLinks = cluster_links_except_current($currentCreatorCluster, $page['id']);
-
-// The original index splits the remaining category links into newer and older games.
-$creatorLimit = 12;
-if (count($creatorLinks) > $creatorLimit) {
-  $creatorIndex = array_search($id, array_column($currentCreatorCluster, 'id'), true);
-  $creatorStart = max(0, min($creatorIndex - intdiv($creatorLimit, 2), count($creatorLinks) - $creatorLimit));
-  $creatorLinks = array_slice($creatorLinks, $creatorStart, $creatorLimit);
-}
+$creatorLinks = cluster_neighbor_links($currentCreatorCluster, $page['id'], 12);
 
 $pageTitle = $page['title'];
 $title = $pageTitle . ' ▶ Play Free Online';
