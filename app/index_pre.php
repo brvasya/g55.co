@@ -110,7 +110,7 @@ if (isset($_GET['c'])) {
   $h1 = $prefix . $visibleName . $suffix;
 
   $desc = 'Play free ' . $headingName . ' games online on G55.CO.';
-  $title = $prefix . $headingName . $suffix . ' ▶ Play Free Online';
+  $title = $h1 . ' ▶ Play Free Online';
   $metaDesc = strip_tags($desc);
 
 } else {
