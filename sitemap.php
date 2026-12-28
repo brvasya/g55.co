@@ -22,8 +22,6 @@ echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n"
 
 echo "<sitemap><loc>" . xml_e($base . "/sitemap_categories.php") . "</loc></sitemap>\n";
 
-echo "<sitemap><loc>" . xml_e($base . "/sitemap_creators.php") . "</loc></sitemap>\n";
-
 echo "<sitemap><loc>" . xml_e($base . "/sitemap_series.php") . "</loc></sitemap>\n";
 
 for ($i = 1; $i <= $pageSitemaps; $i++) {

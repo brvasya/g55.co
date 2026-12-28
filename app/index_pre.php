@@ -35,13 +35,9 @@ function category_pages_pagination(array $allPages, int $perPage = 60, string $p
   ];
 }
 
-function category_url(string $cid, ?int $p = null, string $seriesKey = '', string $creator = ''): string {
-  if ($creator !== '') {
-    $url = 'https://g55.co/?by=' . rawurlencode($creator);
-  } else {
-    $url = 'https://g55.co/?c=' . rawurlencode($cid);
-    if ($seriesKey !== '') $url .= '&t=' . rawurlencode($seriesKey);
-  }
+function category_url(string $cid, ?int $p = null, string $seriesKey = ''): string {
+  $url = 'https://g55.co/?c=' . rawurlencode($cid);
+  if ($seriesKey !== '') $url .= '&t=' . rawurlencode($seriesKey);
   if ($p !== null && $p > 1) $url .= '&p=' . (int) $p;
   return $url;
 }
@@ -50,81 +46,52 @@ function homepage_url(int $page): string {
   return 'https://g55.co/' . ($page > 1 ? '?p=' . $page : '');
 }
 
-$hasC = isset($_GET['c']);
-$hasCreator = isset($_GET['by']);
 $seriesCategories = [];
 
-if ($hasCreator || $hasC) {
+if (isset($_GET['c'])) {
   $activeSeriesKey = '';
   $activeSeriesTitle = '';
-  $creatorName = '';
-
-  if ($hasCreator) {
-    if (!is_string($_GET['by'])) {
-      header('Location: /', true, 302);
-      exit;
-    }
-
-    $creatorClusters = build_creator_clusters(load_all_games());
-    $creatorCluster = find_game_cluster_for_creator($creatorClusters, $_GET['by']);
-
-    if (!$creatorCluster) {
-      header('Location: /', true, 302);
-      exit;
-    }
-
-    $creatorName = trim((string)$creatorCluster[0]['creator']);
-    $displayPages = $creatorCluster;
-    $headingName = $creatorName;
-  } else {
-    $cid = clean_slug($_GET['c']);
-    if ($cid === '' || !isset($catMap[$cid])) {
-      header('Location: /', true, 302);
-      exit;
-    }
-
-    $cat = $catMap[$cid];
-    list(, $pages) = load_category_pages($cid);
-
-    $seriesClusters = build_game_series_clusters($pages);
-    $seriesCategories = build_game_series_categories($seriesClusters, $cid);
-    $displayPages = $pages;
-
-    if (isset($_GET['t'])) {
-      if (!is_string($_GET['t'])) {
-        header('Location: /?c=' . rawurlencode($cid), true, 302);
-        exit;
-      }
-
-      $activeSeriesCluster = find_game_cluster_for_series_key($seriesClusters, $_GET['t']);
-
-      if (!$activeSeriesCluster) {
-        header('Location: /?c=' . rawurlencode($cid), true, 302);
-        exit;
-      }
-
-      $activeSeriesKey = series_cluster_key($activeSeriesCluster);
-      $activeSeriesTitle = series_cluster_title($activeSeriesCluster);
-      $displayPages = $activeSeriesCluster;
-    }
-
-    $headingName = $activeSeriesTitle !== ''
-      ? series_heading_name($activeSeriesTitle, $cat['name'])
-      : $cat['name'];
+  $cid = clean_slug($_GET['c']);
+  if ($cid === '' || !isset($catMap[$cid])) {
+    header('Location: /', true, 302);
+    exit;
   }
+
+  $cat = $catMap[$cid];
+  list(, $pages) = load_category_pages($cid);
+
+  $seriesClusters = build_game_series_clusters($pages);
+  $seriesCategories = build_game_series_categories($seriesClusters, $cid);
+  $displayPages = $pages;
+
+  if (isset($_GET['t'])) {
+    if (!is_string($_GET['t'])) {
+      header('Location: /?c=' . rawurlencode($cid), true, 302);
+      exit;
+    }
+
+    $activeSeriesCluster = find_game_cluster_for_series_key($seriesClusters, $_GET['t']);
+
+    if (!$activeSeriesCluster) {
+      header('Location: /?c=' . rawurlencode($cid), true, 302);
+      exit;
+    }
+
+    $activeSeriesKey = series_cluster_key($activeSeriesCluster);
+    $activeSeriesTitle = series_cluster_title($activeSeriesCluster);
+    $displayPages = $activeSeriesCluster;
+  }
+
+  $headingName = $activeSeriesTitle !== ''
+    ? series_heading_name($activeSeriesTitle, $cat['name'])
+    : $cat['name'];
 
   $pager = category_pages_pagination($displayPages);
   $pageNum = $pager['page'];
 
-  if ($hasCreator) {
-    $canonical = category_url('', $pageNum, '', $creatorName);
-    $prevUrl = $pager['has_prev'] ? category_url('', $pageNum - 1, '', $creatorName) : null;
-    $nextUrl = $pager['has_next'] ? category_url('', $pageNum + 1, '', $creatorName) : null;
-  } else {
-    $canonical = category_url($cid, $pageNum, $activeSeriesKey);
-    $prevUrl = $pager['has_prev'] ? category_url($cid, $pageNum - 1, $activeSeriesKey) : null;
-    $nextUrl = $pager['has_next'] ? category_url($cid, $pageNum + 1, $activeSeriesKey) : null;
-  }
+  $canonical = category_url($cid, $pageNum, $activeSeriesKey);
+  $prevUrl = $pager['has_prev'] ? category_url($cid, $pageNum - 1, $activeSeriesKey) : null;
+  $nextUrl = $pager['has_next'] ? category_url($cid, $pageNum + 1, $activeSeriesKey) : null;
 
   $gridItems = [];
   foreach ($pager['items'] as $p) {
@@ -132,7 +99,7 @@ if ($hasCreator || $hasC) {
       'id' => $p['id'],
       'title' => $p['title'],
       'image' => '/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp',
-      'category' => $hasCreator ? category_id_from_name($p['categories'][0]) : $cid,
+      'category' => $cid,
     ];
   }
 

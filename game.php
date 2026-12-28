@@ -16,7 +16,7 @@
 <main>
 <article class="game">
 <section class="description <?php echo rawurlencode($cid); ?>">
-<h1><?php echo h($h1); ?><?php if (!empty($page['creator'])): ?><span> by <a href="/?by=<?php echo rawurlencode($page['creator']); ?>"><?php echo h($page['creator']); ?></a></span><?php endif; ?></h1>
+<h1><?php echo h($h1); ?><?php if (!empty($page['creator'])): ?><span> by <a href="/"><?php echo h($page['creator']); ?></a></span><?php endif; ?></h1>
 <p><?php echo h($desc); ?></p>
 </section>
 <div class="embed">
@@ -53,11 +53,11 @@
 </section>
 </nav>
 <?php endif; ?>
-<?php if ($creatorLinks): ?>
+<?php if ($categoryLinks): ?>
 <nav class="cluster">
 <h2>More <a href="/?c=<?php echo rawurlencode($cid); ?>"><?php echo h($cat['name']); ?> Games</a></h2>
 <section class="grid">
-<?php foreach ($creatorLinks as $p): ?>
+<?php foreach ($categoryLinks as $p): ?>
 <a class="thumbnail" style="background-image: url(<?php echo h('/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp'); ?>);" href="<?php echo h(game_path($p['id'])); ?>"><span class="<?php echo rawurlencode($cid); ?>"><?php echo h($p['title']); ?></span></a>
 <?php endforeach; ?>
 </section>

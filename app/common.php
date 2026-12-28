@@ -306,35 +306,3 @@ function build_game_series_categories(array $clusters, string $categoryId): arra
 
     return $categories;
 }
-
-function build_creator_clusters(array $pages): array {
-    $clusters = [];
-
-    foreach ($pages as $page) {
-        $creator = trim((string)($page['creator'] ?? ''));
-
-        if ($creator === '') {
-            continue;
-        }
-
-        $clusters[strtolower($creator)][] = $page;
-    }
-
-    return array_values($clusters);
-}
-
-function find_game_cluster_for_creator(array $clusters, string $creator): array {
-    $creator = strtolower(trim($creator));
-
-    if ($creator === '') {
-        return [];
-    }
-
-    foreach ($clusters as $cluster) {
-        if (strtolower(trim((string)($cluster[0]['creator'] ?? ''))) === $creator) {
-            return $cluster;
-        }
-    }
-
-    return [];
-}

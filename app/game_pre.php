@@ -45,11 +45,7 @@ $currentSeriesCluster = find_game_cluster_for_page($seriesClusters, $page['id'])
 $currentSeriesTitle = series_cluster_title($currentSeriesCluster);
 
 $seriesLinks = cluster_neighbor_links($currentSeriesCluster, $page['id'], 12);
-
-$creatorClusters = build_creator_clusters($pages);
-$currentCreatorCluster = find_game_cluster_for_page($creatorClusters, $page['id']);
-$currentCreatorTitle = $currentCreatorCluster ? trim((string)($page['creator'] ?? '')) : '';
-$creatorLinks = cluster_neighbor_links($currentCreatorCluster, $page['id'], 12);
+$categoryLinks = cluster_neighbor_links($pages, $page['id'], 12);
 
 $pageTitle = $page['title'];
 $title = $pageTitle . ' ▶ Play Free Online';
