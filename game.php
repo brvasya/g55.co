@@ -25,11 +25,14 @@
 </div>
 <aside class="tower_r">
 <div class="grid">
-<?php foreach ($similar as $p): ?>
-<a class="thumbnail" style="background-image: url(<?php echo h('/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp'); ?>);" href="<?php echo h(game_path($p['id'])); ?>"><span class="<?php echo rawurlencode($cid); ?>"><?php echo h($p['title']); ?><?php if (!empty($p['creator'])): ?><small> by <?php echo h($p['creator']); ?></small><?php endif; ?></span></a>
+<?php foreach ($sidebarGames as $p): ?>
+<?php $categoryName = $p['categories'][0] ?? ''; ?>
+<a class="thumbnail" style="background-image: url(<?php echo h('/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp'); ?>);" href="<?php echo h(game_path($p['id'])); ?>">
+<span class="<?php echo h(category_id_from_name($categoryName)); ?>"><?php echo h($p['title']); ?> <small><?php echo h($categoryName); ?></small></span>
+</a>
 <?php endforeach; ?>
 </div>
-<a class="tag <?php echo rawurlencode($cid); ?>" href="/?c=<?php echo rawurlencode($cid); ?>">More <?php echo h($cat['name']); ?> Games</a>
+<a class="tag play" href="/">More Games</a>
 </aside>
 </article>
 <nav class="pagination">

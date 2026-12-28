@@ -915,10 +915,6 @@ footer a {
         margin: 10px 4px 5px;
     }
 
-    .tower_r .thumbnail small {
-        display: none;
-    }
-
     .thumbnail > span::before {
         content: none;
     }

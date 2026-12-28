@@ -16,6 +16,7 @@ $page = null;
 foreach ($allGames as $i => $game) {
   if ($game['id'] === $id) {
     $page = $game;
+    $gameIndex = $i;
     $prevPage = $allGames[$i - 1] ?? null;
     $nextPage = $allGames[$i + 1] ?? null;
     break;
@@ -27,6 +28,11 @@ if ($page === null) {
   exit;
 }
 
+// Center seven homepage entries on the current game, shifting at either end.
+$sidebarStart = max(0, min($gameIndex - 3, count($allGames) - 7));
+$sidebarGames = array_slice($allGames, $sidebarStart, 7);
+array_splice($sidebarGames, $gameIndex - $sidebarStart, 1);
+
 // Category styling and recommendations come from the game's metadata.
 $cid = category_id_from_name($page['categories'][0] ?? '');
 $cat = build_category_clusters()[$cid] ?? null;
@@ -36,13 +42,6 @@ if ($cat === null) {
 }
 
 $pages = $cat['pages'];
-$pageIndex = -1;
-foreach ($pages as $i => $candidate) {
-  if ($candidate['id'] === $id) {
-    $pageIndex = $i;
-    break;
-  }
-}
 
 $seriesClusters = build_game_series_clusters($pages);
 $seriesCategories = build_game_series_categories($seriesClusters, $cid);
@@ -86,42 +85,3 @@ function get_nav_game_link(?array $game): array {
 
 [$prevUrl, $prevTitle] = get_nav_game_link($prevPage);
 [$nextUrl, $nextTitle] = get_nav_game_link($nextPage);
-
-$similar = [];
-
-if ($pageIndex !== -1) {
-    $used = [$id => true];
-    $radius = 1;
-    $max = count($pages);
-
-    while (count($similar) < 6 && (($pageIndex - $radius) >= 0 || ($pageIndex + $radius) < $max)) {
-        $left = $pageIndex - $radius;
-        $right = $pageIndex + $radius;
-
-        if ($left >= 0) {
-            $p = $pages[$left];
-            $pid = $p['id'] ?? '';
-            if ($pid !== '' && !isset($used[$pid])) {
-                $similar[] = $p;
-                $used[$pid] = true;
-                if (count($similar) >= 6) {
-                    break;
-                }
-            }
-        }
-
-        if ($right < $max) {
-            $p = $pages[$right];
-            $pid = $p['id'] ?? '';
-            if ($pid !== '' && !isset($used[$pid])) {
-                $similar[] = $p;
-                $used[$pid] = true;
-                if (count($similar) >= 6) {
-                    break;
-                }
-            }
-        }
-
-        $radius++;
-    }
-}
