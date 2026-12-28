@@ -4,6 +4,10 @@ function h(string $s): string {
   return htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
 }
 
+function game_path(string $id): string {
+  return '/game.php?id=' . rawurlencode($id);
+}
+
 function read_json(string $path): array {
   static $cache = [];
 

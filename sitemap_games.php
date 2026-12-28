@@ -9,10 +9,6 @@ function xml_e($s): string {
   return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8');
 }
 
-function q($s): string {
-  return rawurlencode((string)$s);
-}
-
 $base = 'https://g55.co';
 
 $n = (int)$_GET['n'];
@@ -24,7 +20,7 @@ echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
 foreach ($pages as $p) {
-  $loc = $base . "/game.php?id=" . q($p['id']) . "&c=" . category_id_from_name($p['categories'][0]);
+  $loc = $base . game_path($p['id']);
 
   echo "<url><loc>" . xml_e($loc) . "</loc></url>\n";
 }

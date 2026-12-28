@@ -20,7 +20,7 @@
 </section>
 <section class="grid">
 <?php foreach ($gridItems as $it): ?>
-<a class="thumbnail" style="background-image: url(<?php echo h($it['image']); ?>);" href="/game.php?id=<?php echo rawurlencode($it['id']); ?>&c=<?php echo rawurlencode($it['category']); ?>"><span class="<?php echo rawurlencode($it['category']); ?>"><?php echo h($it['title']); ?></span></a>
+<a class="thumbnail" style="background-image: url(<?php echo h($it['image']); ?>);" href="<?php echo h(game_path($it['id'])); ?>"><span class="<?php echo rawurlencode($it['category']); ?>"><?php echo h($it['title']); ?></span></a>
 <?php endforeach; ?>
 </section>
 </article>

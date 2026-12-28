@@ -4,41 +4,20 @@ require_once 'common.php';
 $index = load_site_index();
 $categories = get_categories_sorted($index);
 
-if (!isset($_GET['id'], $_GET['c'])) {
+$id = $_GET['id'] ?? '';
+if (!is_string($id) || $id === '') {
   header('Location: /', true, 302);
   exit;
 }
 
-$id = clean_slug($_GET['id']);
-$cid = clean_slug($_GET['c']);
-
-if ($id === '' || $cid === '') {
-  header('Location: /', true, 302);
-  exit;
-}
-
-$cat = null;
-foreach ($categories as $c) {
-  if ($c['id'] === $cid) {
-    $cat = $c;
-    break;
-  }
-}
-
-if ($cat === null) {
-  header('Location: /', true, 302);
-  exit;
-}
-
-list(, $pages) = load_category_pages($cid);
-
+// Resolve the game and its neighbors in the same order as the homepage.
+$allGames = load_all_games();
 $page = null;
-$pageIndex = -1;
-
-for ($i = 0; $i < count($pages); $i++) {
-  if (($pages[$i]['id'] ?? '') === $id) {
-    $page = $pages[$i];
-    $pageIndex = $i;
+foreach ($allGames as $i => $game) {
+  if ($game['id'] === $id) {
+    $page = $game;
+    $prevPage = $allGames[$i - 1] ?? null;
+    $nextPage = $allGames[$i + 1] ?? null;
     break;
   }
 }
@@ -46,6 +25,23 @@ for ($i = 0; $i < count($pages); $i++) {
 if ($page === null) {
   header('Location: /', true, 302);
   exit;
+}
+
+// Category styling and recommendations come from the game's metadata.
+$cid = category_id_from_name($page['categories'][0] ?? '');
+$cat = build_category_clusters()[$cid] ?? null;
+if ($cat === null) {
+  header('Location: /', true, 302);
+  exit;
+}
+
+$pages = $cat['pages'];
+$pageIndex = -1;
+foreach ($pages as $i => $candidate) {
+  if ($candidate['id'] === $id) {
+    $pageIndex = $i;
+    break;
+  }
 }
 
 $seriesClusters = build_game_series_clusters($pages);
@@ -76,31 +72,16 @@ $title = $pageTitle . ' ▶ Play Free Online';
 
 $desc = $page['description'] ?? '';
 $metaDesc = $desc;
-$canonical = 'https://g55.co/game.php?id=' . rawurlencode($id) . '&c=' . rawurlencode($cid);
+$canonical = 'https://g55.co' . game_path($id);
 $imageSrc = '/thumbs/' . substr($id, 0, 2) . '/' . $id . '.webp';
 $iframeSrc = $page['iframe'];
 
 $h1 = $pageTitle;
 
-// Follow the full homepage order. Recommendations still use the category list.
-$allGames = load_all_games();
-$prevPage = null;
-$nextPage = null;
-
-foreach ($allGames as $i => $game) {
-  if ($game['id'] === $id) {
-    $prevPage = $allGames[$i - 1] ?? null;
-    $nextPage = $allGames[$i + 1] ?? null;
-    break;
-  }
-}
-
 function get_nav_game_link(?array $game): array {
   if ($game === null) return [null, ''];
 
-  $category = category_id_from_name($game['categories'][0]);
-  $url = '/game.php?id=' . rawurlencode($game['id']) . '&c=' . rawurlencode($category);
-  return [$url, trim((string)$game['title'])];
+  return [game_path($game['id']), trim((string)$game['title'])];
 }
 
 [$prevUrl, $prevTitle] = get_nav_game_link($prevPage);
