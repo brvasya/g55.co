@@ -1,6 +1,6 @@
 <?php if (!empty($seriesCategories)): ?>
 <nav class="cluster">
-<h2>Related <?php echo h($cat['name']); ?> Games</h2>
+<h2><?php echo h($cat['name']); ?> Game Series</h2>
 <ul class="series">
 <?php foreach ($seriesCategories as $series): ?>
 <li><a class="tag" href="<?php echo h($series['url']); ?>"><?php echo h($series['title']); ?></a></li>
