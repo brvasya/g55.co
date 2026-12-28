@@ -82,29 +82,29 @@ $iframeSrc = $page['iframe'];
 
 $h1 = $pageTitle;
 
+// Follow the full homepage order. Recommendations still use the category list.
+$allGames = load_all_games();
 $prevPage = null;
 $nextPage = null;
-$prevUrl = null;
-$nextUrl = null;
 
-function get_nav_game_title(?array $page): string {
-  return trim((string)($page['title']));
-}
-
-if ($pageIndex !== -1) {
-  if ($pageIndex > 0) {
-    $prevPage = $pages[$pageIndex - 1];
-    $prevUrl = '/game.php?id=' . rawurlencode($prevPage['id']) . '&c=' . rawurlencode($cid);
-  }
-
-  if ($pageIndex < count($pages) - 1) {
-    $nextPage = $pages[$pageIndex + 1];
-    $nextUrl = '/game.php?id=' . rawurlencode($nextPage['id']) . '&c=' . rawurlencode($cid);
+foreach ($allGames as $i => $game) {
+  if ($game['id'] === $id) {
+    $prevPage = $allGames[$i - 1] ?? null;
+    $nextPage = $allGames[$i + 1] ?? null;
+    break;
   }
 }
 
-$prevTitle = get_nav_game_title($prevPage);
-$nextTitle = get_nav_game_title($nextPage);
+function get_nav_game_link(?array $game): array {
+  if ($game === null) return [null, ''];
+
+  $category = category_id_from_name($game['categories'][0]);
+  $url = '/game.php?id=' . rawurlencode($game['id']) . '&c=' . rawurlencode($category);
+  return [$url, trim((string)$game['title'])];
+}
+
+[$prevUrl, $prevTitle] = get_nav_game_link($prevPage);
+[$nextUrl, $nextTitle] = get_nav_game_link($nextPage);
 
 $similar = [];
 
