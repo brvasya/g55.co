@@ -66,6 +66,14 @@ $currentCreatorCluster = find_game_cluster_for_page($creatorClusters, $page['id'
 $currentCreatorTitle = $currentCreatorCluster ? trim((string)($page['creator'] ?? '')) : '';
 $creatorLinks = cluster_links_except_current($currentCreatorCluster, $page['id']);
 
+// The original index splits the remaining category links into newer and older games.
+$creatorLimit = 12;
+if (count($creatorLinks) > $creatorLimit) {
+  $creatorIndex = array_search($id, array_column($currentCreatorCluster, 'id'), true);
+  $creatorStart = max(0, min($creatorIndex - intdiv($creatorLimit, 2), count($creatorLinks) - $creatorLimit));
+  $creatorLinks = array_slice($creatorLinks, $creatorStart, $creatorLimit);
+}
+
 $pageTitle = $page['title'];
 $title = $pageTitle . ' ▶ Play Free Online';
 
