@@ -20,7 +20,7 @@
 <p><?php echo h($desc); ?></p>
 </section>
 <div class="embed">
-<button class="embed-action" type="button" title="Copy embed URL">
+<button class="embed-action" title="Copy embed URL">
 <span class="copy-default">Copy embed URL</span><span class="copy-success">Copied!</span>
 </button>
 <button class="fullscreen" onclick="document.querySelector('.embed iframe')?.requestFullscreen();" title="Fullscreen"></button>
