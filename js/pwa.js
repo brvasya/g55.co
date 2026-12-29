@@ -17,6 +17,39 @@ let installPrompt;
     installButton.style.display = "none";
   });
 
+// Copy the direct game URL from the player.
+(() => {
+  const button = document.querySelector('.embed-action');
+  const iframe = document.querySelector('.game .embed iframe');
+  const status = document.querySelector('#embed-status');
+  if (!button || !iframe || !status) return;
+
+  let timer;
+  let latest = 0;
+
+  function reset() {
+    clearTimeout(timer);
+    button.classList.remove('is-copied');
+    status.textContent = '';
+  }
+
+  button.addEventListener('click', async () => {
+    const request = ++latest;
+    reset();
+
+    try {
+      await navigator.clipboard.writeText(iframe.src);
+    } catch {
+      return;
+    }
+
+    if (request !== latest) return;
+    button.classList.add('is-copied');
+    status.textContent = 'Embed URL copied!';
+    timer = setTimeout(reset, 2000);
+  });
+})();
+
 // In-page fullscreen for games without native iframe fullscreen support.
 (() => {
   const player = document.querySelector('.game .embed');
