@@ -47,9 +47,8 @@
 <a class="tag play" href="/">More Games</a>
 <div class="grid">
 <?php foreach ($sidebarGames as $p): ?>
-<?php $categoryName = $p['categories'][0]; ?>
 <a class="thumbnail" style="background-image: url(<?php echo h('/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp'); ?>);" href="<?php echo h(game_path($p['id'])); ?>">
-<span class="<?php echo h(category_id_from_name($categoryName)); ?>"><?php echo h($p['title']); ?> <small><?php echo h($categoryName); ?></small></span>
+<span class="<?php echo h(category_id_from_name($p['categories'][0])); ?>"><?php echo h($p['title']); ?> <small><?php echo h($p['categories'][0]); ?></small></span>
 </a>
 <?php endforeach; ?>
 </div>
