@@ -39,7 +39,9 @@
 <h2>More <a href="/?c=<?php echo rawurlencode($cid); ?>&t=<?php echo rawurlencode(series_cluster_key($currentSeriesCluster)); ?>"><?php echo h($currentSeriesTitle); ?> Games</a></h2>
 <section class="grid">
 <?php foreach ($seriesLinks as $p): ?>
-<a class="thumbnail" style="background-image: url(<?php echo h('/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp'); ?>);" href="<?php echo h(game_path($p['id'])); ?>"><span class="<?php echo rawurlencode($cid); ?>"><?php echo h($p['title']); ?> <small><?php echo h($p['categories'][0]); ?></small></span></a>
+<a class="thumbnail" style="background-image: url(<?php echo h('/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp'); ?>);" href="<?php echo h(game_path($p['id'])); ?>">
+<span class="<?php echo rawurlencode($cid); ?>"><?php echo h($p['title']); ?> <small><?php echo h($p['categories'][0]); ?></small></span>
+</a>
 <?php endforeach; ?>
 </section>
 </nav>
