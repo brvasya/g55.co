@@ -21,8 +21,7 @@ let installPrompt;
 (() => {
   const button = document.querySelector('.embed-action');
   const iframe = document.querySelector('.game .embed iframe');
-  const status = document.querySelector('#embed-status');
-  if (!button || !iframe || !status) return;
+  if (!button || !iframe) return;
 
   let timer;
   let latest = 0;
@@ -30,7 +29,6 @@ let installPrompt;
   function reset() {
     clearTimeout(timer);
     button.classList.remove('is-copied');
-    status.textContent = '';
   }
 
   button.addEventListener('click', async () => {
@@ -45,7 +43,6 @@ let installPrompt;
 
     if (request !== latest) return;
     button.classList.add('is-copied');
-    status.textContent = 'Embed URL copied!';
     timer = setTimeout(reset, 2000);
   });
 })();
