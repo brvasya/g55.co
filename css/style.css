@@ -493,7 +493,7 @@ main:has(> .game) {
     padding-top: clamp(16px, 1.75vw, 28px);
     align-content: start;
     grid-template-columns: minmax(0, 1fr) 336px;
-    grid-template-rows: auto auto auto minmax(min-content, 1fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr);
     column-gap: clamp(24px, 2.55vw, 48px);
 }
 
@@ -683,11 +683,17 @@ html.game-expanded, .game-expanded body {
     gap: 16px;
 }
 
+.tower_r > .cluster {
+    margin-top: 0;
+}
+
 .tower_r > .tag {
-    order: -1;
     align-self: flex-start;
     min-height: 42px;
     padding: 0;
+}
+
+.tower_r h2, .tower_r > .tag {
     font-size: clamp(1.15rem, 1.5vw, 1.35rem);
     font-weight: 700;
     line-height: 1.25;
