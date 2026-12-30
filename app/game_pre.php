@@ -44,7 +44,7 @@ $seriesCategories = build_game_series_categories($seriesClusters, $cid);
 $currentSeriesCluster = find_game_cluster_for_page($seriesClusters, $page['id']);
 $currentSeriesTitle = series_cluster_title($currentSeriesCluster);
 
-$seriesLinks = cluster_neighbor_links($currentSeriesCluster, $page['id'], 12);
+$seriesLinks = cluster_neighbor_links($currentSeriesCluster, $page['id'], 2);
 $categoryLinks = cluster_neighbor_links($pages, $page['id'], 12);
 
 $pageTitle = $page['title'];
