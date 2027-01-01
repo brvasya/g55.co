@@ -48,6 +48,7 @@ $seriesLinks = cluster_neighbor_links($currentSeriesCluster, $page['id'], 2);
 $categoryLinks = cluster_neighbor_links($pages, $page['id'], 12);
 
 $pageTitle = $page['title'];
+$creator = trim((string)($page['creator'] ?? ''));
 $title = $pageTitle . ' ▶ Play Free Online';
 
 $desc = $page['description'] ?? '';

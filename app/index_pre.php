@@ -35,20 +35,27 @@ function category_pages_pagination(array $allPages, int $perPage = 60, string $p
   ];
 }
 
-function category_url(string $cid, ?int $p = null, string $seriesKey = ''): string {
-  $url = 'https://g55.co/?c=' . rawurlencode($cid);
-  if ($seriesKey !== '') $url .= '&t=' . rawurlencode($seriesKey);
-  if ($p !== null && $p > 1) $url .= '&p=' . (int) $p;
+function listing_url(string $path, int $page): string {
+  $url = 'https://g55.co' . $path;
+  if ($page > 1) $url .= ($path === '/' ? '?' : '&') . 'p=' . $page;
   return $url;
-}
-
-function homepage_url(int $page): string {
-  return 'https://g55.co/' . ($page > 1 ? '?p=' . $page : '');
 }
 
 $seriesCategories = [];
 
-if (isset($_GET['c'])) {
+if (isset($_GET['by'])) {
+  $key = is_string($_GET['by']) ? strtolower(trim($_GET['by'])) : '';
+  $creator = build_creator_clusters()[$key] ?? null;
+  if ($creator === null) {
+    header('Location: /', true, 302);
+    exit;
+  }
+
+  $displayPages = $creator['pages'];
+  $listingPath = creator_path($creator['name']);
+  $listingTitle = $creator['name'] . (count($displayPages) === 1 ? ' Game' : ' Games');
+  $desc = 'Play free online games by ' . $creator['name'] . '.';
+} elseif (isset($_GET['c'])) {
   $activeSeriesKey = '';
   $activeSeriesTitle = '';
   $cid = clean_slug($_GET['c']);
@@ -86,55 +93,36 @@ if (isset($_GET['c'])) {
     ? series_heading_name($activeSeriesTitle, $cat['name'])
     : $cat['name'];
 
-  $pager = category_pages_pagination($displayPages);
-  $pageNum = $pager['page'];
-
-  $canonical = category_url($cid, $pageNum, $activeSeriesKey);
-  $prevUrl = $pager['has_prev'] ? category_url($cid, $pageNum - 1, $activeSeriesKey) : null;
-  $nextUrl = $pager['has_next'] ? category_url($cid, $pageNum + 1, $activeSeriesKey) : null;
-
-  $gridItems = [];
-  foreach ($pager['items'] as $p) {
-    $gridItems[] = [
-      'id' => $p['id'],
-      'title' => $p['title'],
-      'image' => '/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp',
-      'category' => $cid,
-    ];
-  }
-
-  $count = $pager['total_items'];
-  $prefix = $count > 0 ? number_format($count) . ' ' : '';
-  $suffix = ' Games' . ($pageNum > 1 ? ' Page ' . $pageNum : '');
+  $listingPath = '/?c=' . rawurlencode($cid);
+  if ($activeSeriesKey !== '') $listingPath .= '&t=' . rawurlencode($activeSeriesKey);
   $visibleName = $activeSeriesTitle !== '' ? $activeSeriesTitle : $headingName;
-  $h1 = $prefix . $visibleName . $suffix;
-
+  $listingTitle = $visibleName . ' Games';
   $desc = 'Play free ' . $headingName . ' games online on G55.CO.';
-  $title = $h1 . ' ▶ Play Free Online';
-  $metaDesc = strip_tags($desc);
-
 } else {
-  $pager = category_pages_pagination(load_all_games());
-  $pageNum = $pager['page'];
-  $totalCount = $pager['total_items'];
-  $canonical = homepage_url($pageNum);
-  $prevUrl = $pager['has_prev'] ? homepage_url($pageNum - 1) : null;
-  $nextUrl = $pager['has_next'] ? homepage_url($pageNum + 1) : null;
-
-  $gridItems = [];
-  foreach ($pager['items'] as $p) {
-    $gridItems[] = [
-      'id' => $p['id'],
-      'title' => $p['title'],
-      'image' => '/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp',
-      'category' => category_id_from_name($p['categories'][0]),
-    ];
-  }
-
-  $h1 = ($totalCount > 0 ? number_format($totalCount) . ' ' : '') . $site['title'];
-  if ($pageNum > 1) $h1 .= ' Page ' . $pageNum;
+  $displayPages = load_all_games();
+  $listingPath = '/';
+  $listingTitle = $site['title'];
   $desc = $site['description'];
-
-  $title = $h1 . ' ▶ Play Now';
-  $metaDesc = strip_tags($desc);
 }
+
+$pager = category_pages_pagination($displayPages);
+$pageNum = $pager['page'];
+$canonical = listing_url($listingPath, $pageNum);
+$prevUrl = $pager['has_prev'] ? listing_url($listingPath, $pageNum - 1) : null;
+$nextUrl = $pager['has_next'] ? listing_url($listingPath, $pageNum + 1) : null;
+
+$gridItems = [];
+foreach ($pager['items'] as $p) {
+  $gridItems[] = [
+    'id' => $p['id'],
+    'title' => $p['title'],
+    'image' => '/thumbs/' . substr($p['id'], 0, 2) . '/' . $p['id'] . '.webp',
+    'category' => $cid ?? category_id_from_name($p['categories'][0]),
+  ];
+}
+
+$count = $pager['total_items'];
+$h1 = ($count > 0 ? number_format($count) . ' ' : '') . $listingTitle;
+if ($pageNum > 1) $h1 .= ' Page ' . $pageNum;
+$title = $h1 . ($listingPath === '/' ? ' ▶ Play Now' : ' ▶ Play Free Online');
+$metaDesc = $desc;

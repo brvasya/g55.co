@@ -16,7 +16,7 @@
 <main>
 <article class="game">
 <section class="description <?php echo rawurlencode($cid); ?>">
-<h1><?php echo h($h1); ?><?php if (!empty($page['creator'])): ?><span> by <a href="/"><?php echo h($page['creator']); ?></a></span><?php endif; ?></h1>
+<h1><?php echo h($h1); ?><?php if ($creator !== ''): ?><span> by <a href="<?php echo h(creator_path($creator)); ?>"><?php echo h($creator); ?></a></span><?php endif; ?></h1>
 <p><?php echo h($desc); ?></p>
 </section>
 <div class="embed">

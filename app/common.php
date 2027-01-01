@@ -8,6 +8,10 @@ function game_path(string $id): string {
   return '/game.php?id=' . rawurlencode($id);
 }
 
+function creator_path(string $creator): string {
+  return '/?by=' . rawurlencode($creator);
+}
+
 function read_json(string $path): array {
   static $cache = [];
 
@@ -122,6 +126,21 @@ function build_category_clusters(): array {
 
       $clusters[$id]['pages'][] = $page;
     }
+  }
+
+  return $clusters;
+}
+
+function build_creator_clusters(): array {
+  $clusters = [];
+
+  foreach (load_all_games() as $page) {
+    $name = trim((string)($page['creator'] ?? ''));
+    if ($name === '') continue;
+
+    $key = strtolower($name);
+    $clusters[$key]['name'] ??= $name;
+    $clusters[$key]['pages'][] = $page;
   }
 
   return $clusters;

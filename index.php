@@ -16,7 +16,7 @@
 <article>
 <section class="description <?php echo (!empty($cid)) ? 'c ' . $cid : 'c play'; ?>">
 <h1><?php echo h($h1); ?></h1>
-<p><?php echo $desc; ?></p>
+<p><?php echo h($desc); ?></p>
 </section>
 <section class="grid">
 <?php foreach ($gridItems as $it): ?>
