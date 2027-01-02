@@ -72,6 +72,8 @@ if (isset($_GET['by'])) {
     $displayPages = $creator['pages'];
     $listingTitle = $creator['name'] . (count($displayPages) === 1 ? ' Game' : ' Games');
     $desc = 'Play free online games by ' . $creator['name'] . '.';
+    $seriesHeading = 'Game Series by ' . $creator['name'];
+    $seriesCategories = build_game_series_clusters([$creator]);
   }
 } elseif (isset($_GET['c'])) {
   $cid = is_string($_GET['c']) ? clean_slug($_GET['c']) : '';

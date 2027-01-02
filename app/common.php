@@ -230,11 +230,11 @@ function group_creator_titles(array $pages): array {
   return $groups;
 }
 
-function build_game_series_clusters(): array {
+function build_game_series_clusters(?array $creators = null): array {
   $clusters = [];
 
   // Creator groups span all categories and inherit the site's publication order.
-  foreach (build_creator_clusters() as $creator) {
+  foreach ($creators ?? build_creator_clusters() as $creator) {
     if (count($creator['pages']) < 2) continue;
 
     foreach (group_creator_titles($creator['pages']) as $group) {
