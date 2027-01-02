@@ -70,7 +70,7 @@ if (isset($_GET['by'])) {
     unset($seriesCategories[$listingPath]);
   } else {
     $displayPages = $creator['pages'];
-    $listingTitle = $creator['name'] . (count($displayPages) === 1 ? ' Game' : ' Games');
+    $listingTitle = (count($displayPages) === 1 ? 'Game' : 'Games') . ' by ' . $creator['name'];
     $desc = 'Play free online games by ' . $creator['name'] . '.';
     $seriesHeading = 'Game Series by ' . $creator['name'];
     $seriesCategories = build_game_series_clusters([$creator]);
