@@ -1,6 +1,15 @@
 {
 "pages": [
 {
+"id": "c5cc85434e6b490d9ee7892344890140",
+"published": "2026-12-29T07:44:59.030Z",
+"title": "Sunny Rails: Train Logic Puzzle",
+"iframe": "https://html5.gamedistribution.com/c5cc85434e6b490d9ee7892344890140/",
+"categories": ["Puzzle"],
+"creator": "DRA",
+"description": "In Sunny Rails: Train Logic Puzzle, the numbers along the edges of the board tell you where the railway can go. If you see a 3 on the left, the train must pass through exactly three squares in that row. The clues above the columns work the same way.\n\nDrag across neighboring squares to lay a continuous route between the entrance and exit. Once a row has the required number of tracks, mark the remaining squares with an X. That can narrow down the next turn before you send the train through."
+},
+{
 "id": "c5a3d9e5226949e39c1942d9fb6fa076",
 "published": "2026-10-17T06:29:59.030Z",
 "title": "Besties Sunset Scooter Rider",

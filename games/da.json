@@ -1,6 +1,15 @@
 {
 "pages": [
 {
+"id": "dadeb33503f24ca6a3434c4dc5542bdb",
+"published": "2026-12-30T08:19:59.030Z",
+"title": "Solitaire: Word Sort",
+"iframe": "https://html5.gamedistribution.com/dadeb33503f24ca6a3434c4dc5542bdb/",
+"categories": ["Casual"],
+"creator": "Bravestars Games",
+"description": "Start a collection in Solitaire: Word Sort by dragging a category card into one of the slots above the columns. Add every word and picture that fits the category. The counter on the stack tells you how many are still missing.\n\nEvery action costs a move, including drawing from the deck. Try stacking related cards in the columns to uncover face-down cards first. An empty column can hold any card, which makes it a useful place to park a card that blocks a match."
+},
+{
 "id": "da3a022dffb24fdaa269c356e197252a",
 "published": "2026-11-20T07:32:59.030Z",
 "title": "Block Twist: Block Puzzle Game",

@@ -1,6 +1,24 @@
 {
 "pages": [
 {
+"id": "6656ace39e1742e3ae1518053cd39702",
+"published": "2026-12-25T07:34:59.030Z",
+"title": "2048 Crazy Merge",
+"iframe": "https://html5.gamedistribution.com/6656ace39e1742e3ae1518053cd39702/",
+"categories": ["Puzzle"],
+"creator": "Inlogic Software",
+"description": "Slide two matching blocks together in 2048 Crazy Merge to make one block worth twice as much. A pair of 8s gives you a 16, which can then join another 16 to make 32.\n\nAs the board fills up, look for a move that brings your next pair together while freeing space. The first big target is 2048, and you can keep combining blocks to reach higher numbers."
+},
+{
+"id": "6627b47e0ca94517b9c721780fde3a67",
+"published": "2026-12-18T08:48:13.007Z",
+"title": "Rescue Agent",
+"iframe": "https://html5.gamedistribution.com/6627b47e0ca94517b9c721780fde3a67/",
+"categories": ["Shooter", "Battle"],
+"creator": "TapNation",
+"description": "Guide a SWAT officer through top-down rescue missions in Rescue Agent. The game handles aiming by targeting the closest enemy, leaving you to steer through the area, find the hostages and decide when to fire.\n\nHold Space to shoot and press R to reload. The number keys switch weapons, while C deploys a drone and Q uses a health pack. Sniper missions give you direct control of the scope, which you aim by dragging with the mouse."
+},
+{
 "id": "66c4f294a19a49fd90561cbd5d201871",
 "published": "2026-10-27T06:39:59.030Z",
 "title": "Word Bubbles",
