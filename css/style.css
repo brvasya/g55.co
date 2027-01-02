@@ -389,7 +389,7 @@ main {
 }
 
 header .install::before, .categories .tag::before, .tower_r > .tag::before,
-.description.c h1::before, .thumbnail > span::before, .fullscreen::before, .embed-action::before {
+.description.c h1::before, .thumbnail > span::before, .fullscreen::before {
     content: "";
     display: block;
     flex: none;
@@ -497,14 +497,10 @@ main:has(> .game) {
     column-gap: clamp(24px, 2.55vw, 48px);
 }
 
-.game {
-    --embed-width: 172px;
-}
-
 .game h1 {
     grid-area: 2 / 1;
     align-self: center;
-    padding-right: calc(60px + 8px + var(--embed-width));
+    padding-right: 60px;
     font-size: clamp(1.55rem, 2.45vw, 2.65rem);
 }
 
@@ -518,7 +514,7 @@ main:has(> .game) {
     margin-top: 8px;
 }
 
-.fullscreen, .embed-action {
+.fullscreen {
     grid-area: 2 / 1;
     place-self: center end;
     display: grid;
@@ -529,46 +525,18 @@ main:has(> .game) {
     border: 1px solid var(--line);
     border-radius: 9px;
     transition: background-color .16s, border-color .16s;
-}
-
-.fullscreen {
     --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4'/%3E%3C/svg%3E");
 }
 
-.fullscreen::before, .embed-action::before {
+.fullscreen::before {
+    color: var(--text);
     width: 21px;
 }
 
-:is(.fullscreen, .embed-action):is(:hover, :focus-visible) {
+.fullscreen:is(:hover, :focus-visible) {
     background-color: var(--raised);
     border-color: #ffffff62;
     outline-color: var(--text);
-}
-
-.embed-action {
-    --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 6.5 2 12l5.5 5.5m9-11L22 12l-5.5 5.5M14.1 3.8l-4.2 16.4'/%3E%3C/svg%3E");
-    position: relative;
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    width: var(--embed-width);
-    margin-right: 52px;
-    font-size: .9rem;
-    font-weight: 500;
-    letter-spacing: -.012em;
-}
-
-.embed-action.is-copied {
-    --symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.3 12.5 5.1 5.1 10.4-11.2'/%3E%3C/svg%3E");
-    color: #7aefad;
-    background-color: #112c23;
-    border-color: #3c9269;
-    font-weight: 600;
-}
-
-.embed-action:not(.is-copied) .copy-success, .embed-action.is-copied .copy-default,
-.game-expanded .embed-action {
-    display: none;
 }
 
 .embed iframe {
@@ -907,7 +875,7 @@ footer a {
     }
 
     .game h1 {
-        padding-right: calc(54px + 8px + var(--embed-width));
+        padding-right: 54px;
         font-size: 1.45rem;
     }
 
@@ -939,21 +907,6 @@ footer a {
 @media (max-width: 600px) {
     :root {
         --cols: 2;
-    }
-
-    .game {
-        --embed-width: 44px;
-    }
-
-    .embed-action .copy-default {
-        display: none;
-    }
-
-    .embed-action .copy-success {
-        position: absolute;
-        top: calc(100% + 4px);
-        font-size: .765rem;
-        line-height: 15px;
     }
 
     .tower_r .thumbnail {
@@ -1046,7 +999,7 @@ footer a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .thumbnail, .thumbnail::before, .tag, .categories .tag::before, .thumbnail > span::before, .fullscreen, .embed-action {
+    .thumbnail, .thumbnail::before, .tag, .categories .tag::before, .thumbnail > span::before, .fullscreen {
         transition: none;
     }
 }
