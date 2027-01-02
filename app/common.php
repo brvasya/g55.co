@@ -209,7 +209,8 @@ function series_path(string $creator, string $key): string {
 }
 
 function group_creator_titles(array $pages): array {
-  $groups = [];
+  $titles = [];
+  $entries = [];
 
   foreach ($pages as $page) {
     $base = trim(preg_replace('/\s+/u', ' ', $page['title']));
@@ -223,6 +224,25 @@ function group_creator_titles(array $pages): array {
     }
 
     $name = strtolower($base);
+    $titles[$name][$number] = $base;
+    $entries[] = [$name, $number, $page];
+  }
+
+  // Only attach subtitles to an original or established series by this creator.
+  $groups = [];
+  foreach ($entries as [$name, $number, $page]) {
+    $base = $titles[$name][$number];
+    if (count($titles[$name]) === 1
+        && preg_match('/^(.+?) ([1-9][0-9]?)( ?[:.–—-] ?| )(\p{L}.*)$/u', $name, $match)) {
+      $known = $titles[$match[1]] ?? [];
+      $quantity = $match[3] === ' ' && preg_match('/^(?:cars?|players?|differences?|diffs?)\b/', $match[4]);
+      if (!$quantity && (isset($known[1]) || count($known) >= 2)) {
+        $name = $match[1];
+        $number = (int)$match[2];
+        $base = $known[min(array_keys($known))];
+      }
+    }
+
     $groups[$name]['titles'][$number] = $base;
     $groups[$name]['pages'][] = $page;
   }
