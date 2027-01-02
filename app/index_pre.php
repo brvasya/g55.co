@@ -42,6 +42,7 @@ function listing_url(string $path, int $page): string {
 }
 
 $seriesCategories = [];
+$seriesKey = is_string($_GET['t'] ?? null) ? strtolower(trim($_GET['t'])) : '';
 
 if (isset($_GET['by'])) {
   $key = is_string($_GET['by']) ? strtolower(trim($_GET['by'])) : '';
@@ -51,53 +52,53 @@ if (isset($_GET['by'])) {
     exit;
   }
 
-  $displayPages = $creator['pages'];
   $listingPath = creator_path($creator['name']);
-  $listingTitle = $creator['name'] . (count($displayPages) === 1 ? ' Game' : ' Games');
-  $desc = 'Play free online games by ' . $creator['name'] . '.';
+  if (isset($_GET['t'])) {
+    $clusters = build_game_series_clusters();
+    $activeSeries = $clusters[series_path($creator['name'], $seriesKey)] ?? null;
+    if ($activeSeries === null) {
+      header('Location: ' . $listingPath, true, 302);
+      exit;
+    }
+
+    $displayPages = $activeSeries['pages'];
+    $listingPath = $activeSeries['url'];
+    $listingTitle = $activeSeries['title'] . ' Games' . $activeSeries['byline'];
+    $desc = 'Play free ' . $activeSeries['title'] . ' games by ' . $creator['name'] . ' online on G55.CO.';
+    $seriesHeading = 'More Game Series by ' . $creator['name'];
+    $seriesCategories = array_filter($clusters, fn($s) => $s['creator'] === $creator['name']);
+    unset($seriesCategories[$listingPath]);
+  } else {
+    $displayPages = $creator['pages'];
+    $listingTitle = $creator['name'] . (count($displayPages) === 1 ? ' Game' : ' Games');
+    $desc = 'Play free online games by ' . $creator['name'] . '.';
+  }
 } elseif (isset($_GET['c'])) {
-  $activeSeriesKey = '';
-  $activeSeriesTitle = '';
-  $cid = clean_slug($_GET['c']);
+  $cid = is_string($_GET['c']) ? clean_slug($_GET['c']) : '';
   if ($cid === '' || !isset($catMap[$cid])) {
     header('Location: /', true, 302);
     exit;
   }
 
   $cat = $catMap[$cid];
-  list(, $pages) = load_category_pages($cid);
+  $listingPath = '/?c=' . rawurlencode($cid);
+  $seriesHeading = $cat['name'] . ' Game Series';
+  $seriesCategories = category_game_series($cid);
 
-  $seriesClusters = build_game_series_clusters($pages);
-  $seriesCategories = build_game_series_categories($seriesClusters, $cid);
-  $displayPages = $pages;
-
+  // Old category URLs can refer to multiple creators. Redirect only unique matches permanently.
   if (isset($_GET['t'])) {
-    if (!is_string($_GET['t'])) {
-      header('Location: /?c=' . rawurlencode($cid), true, 302);
-      exit;
+    $matches = array_filter($seriesCategories, fn($s) => $s['key'] === $seriesKey);
+    if (count($matches) === 1) {
+      header('Location: ' . reset($matches)['url'], true, 301);
+    } else {
+      header('Location: ' . $listingPath, true, 302);
     }
-
-    $activeSeriesCluster = find_game_cluster_for_series_key($seriesClusters, $_GET['t']);
-
-    if (!$activeSeriesCluster) {
-      header('Location: /?c=' . rawurlencode($cid), true, 302);
-      exit;
-    }
-
-    $activeSeriesKey = series_cluster_key($activeSeriesCluster);
-    $activeSeriesTitle = series_cluster_title($activeSeriesCluster);
-    $displayPages = $activeSeriesCluster;
+    exit;
   }
 
-  $headingName = $activeSeriesTitle !== ''
-    ? series_heading_name($activeSeriesTitle, $cat['name'])
-    : $cat['name'];
-
-  $listingPath = '/?c=' . rawurlencode($cid);
-  if ($activeSeriesKey !== '') $listingPath .= '&t=' . rawurlencode($activeSeriesKey);
-  $visibleName = $activeSeriesTitle !== '' ? $activeSeriesTitle : $headingName;
-  $listingTitle = $visibleName . ' Games';
-  $desc = 'Play free ' . $headingName . ' games online on G55.CO.';
+  list(, $displayPages) = load_category_pages($cid);
+  $listingTitle = $cat['name'] . ' Games';
+  $desc = 'Play free ' . $cat['name'] . ' games online on G55.CO.';
 } else {
   $displayPages = load_all_games();
   $listingPath = '/';

@@ -11,22 +11,11 @@ function xml_e($s): string {
 
 $base = 'https://g55.co';
 
-$categories = get_categories_sorted(load_site_index());
-
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
-foreach ($categories as $c) {
-  $cid = $c['id'];
-  [, $pages] = load_category_pages($cid);
-  $clusters = build_game_series_clusters($pages);
-  $series = build_game_series_categories($clusters, $cid);
-
-  foreach ($series as $s) {
-    $loc = $base . $s['url'];
-
-    echo "<url><loc>" . xml_e($loc) . "</loc></url>\n";
-  }
+foreach (build_game_series_clusters() as $series) {
+  echo "<url><loc>" . xml_e($base . $series['url']) . "</loc></url>\n";
 }
 
 echo "</urlset>\n";

@@ -132,6 +132,9 @@ function build_category_clusters(): array {
 }
 
 function build_creator_clusters(): array {
+  static $clusters = null;
+  if ($clusters !== null) return $clusters;
+
   $clusters = [];
 
   foreach (load_all_games() as $page) {
@@ -196,62 +199,93 @@ function clean_slug($s): string {
   return preg_replace('/[^a-z0-9_-]/i', '', (string)$s);
 }
 
-function normalize_game_series_title(string $title): string {
-    $title = strtolower(trim($title));
-    $title = html_entity_decode($title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
-    $title = preg_replace('/[^\p{L}\p{N}\s]+/u', ' ', $title);
-    return preg_replace('/\s+/', ' ', $title);
+function series_cluster_key(string $title): string {
+  // Distinguish literal hyphens from word separators in full-title URLs.
+  return strtr(strtolower($title), ['~' => '~~', '-' => '~-', ' ' => '-']);
 }
 
-function build_game_series_clusters(array $pages): array {
-    $groups = [];
+function series_path(string $creator, string $key): string {
+  return creator_path($creator) . '&t=' . rawurlencode($key);
+}
 
-    foreach ($pages as $page) {
-        $base = trim(preg_replace('/\s+/u', ' ', $page['title']));
-        if ($base === '') {
-            continue;
-        }
+function group_creator_titles(array $pages): array {
+  $groups = [];
 
-        // The unnumbered original is installment 1. Only a final, separate 2–99 counts.
-        $number = 1;
-        if (preg_match('/^(.+) ([2-9]|[1-9][0-9])$/', $base, $match)) {
-            $base = $match[1];
-            $number = (int)$match[2];
-        }
+  foreach ($pages as $page) {
+    $base = trim(preg_replace('/\s+/u', ' ', $page['title']));
+    if ($base === '') continue;
 
-        $name = strtolower($base);
-        $groups[$name]['titles'][$number] = $base;
-        $groups[$name]['pages'][] = $page;
+    // An unnumbered original and an explicit 1 are the same installment.
+    $number = 1;
+    if (preg_match('/^(.+) ([1-9][0-9]?)$/', $base, $match)) {
+      $base = $match[1];
+      $number = (int)$match[2];
     }
 
-    $clusters = [];
-    foreach ($groups as $group) {
-        $titles = $group['titles'];
-        if (count($titles) < 2) {
-            continue;
+    $name = strtolower($base);
+    $groups[$name]['titles'][$number] = $base;
+    $groups[$name]['pages'][] = $page;
+  }
+
+  return $groups;
+}
+
+function build_game_series_clusters(): array {
+  $clusters = [];
+
+  // Creator groups span all categories and inherit the site's publication order.
+  foreach (build_creator_clusters() as $creator) {
+    if (count($creator['pages']) < 2) continue;
+
+    foreach (group_creator_titles($creator['pages']) as $group) {
+      $titles = $group['titles'];
+      if (count($titles) < 2) continue;
+
+      $title = $titles[min(array_keys($titles))];
+      $key = series_cluster_key($title);
+      $url = series_path($creator['name'], $key);
+
+      // Categories control where a series is linked, never which games belong to it.
+      $categories = [];
+      foreach ($group['pages'] as $page) {
+        foreach ($page['categories'] ?? [] as $category) {
+          $categories[category_id_from_name($category)] = true;
         }
+      }
 
-        // Prefer the original spelling, otherwise use the earliest installment number.
-        $title = $titles[min(array_keys($titles))];
-        $cluster = $group['pages'];
-        usort($cluster, 'compare_games_by_published');
-        $cluster[0]['_series_title'] = $title;
-        $clusters[] = $cluster;
+      $clusters[$url] = [
+        'key' => $key,
+        'title' => $title,
+        'creator' => $creator['name'],
+        'url' => $url,
+        'categories' => $categories,
+        'pages' => $group['pages'],
+      ];
     }
+  }
 
-    return $clusters;
+  $counts = array_count_values(array_column($clusters, 'key'));
+  foreach ($clusters as $url => $cluster) {
+    $clusters[$url]['byline'] = $counts[$cluster['key']] > 1 ? ' by ' . $cluster['creator'] : '';
+  }
+
+  uasort($clusters, fn($a, $b) => strcasecmp($a['title'], $b['title'])
+    ?: strcasecmp($a['creator'], $b['creator']));
+  return $clusters;
+}
+
+function category_game_series(string $cid): array {
+  return array_filter(build_game_series_clusters(), fn($s) => isset($s['categories'][$cid]));
 }
 
 function find_game_cluster_for_page(array $clusters, string $pageId): array {
-    foreach ($clusters as $cluster) {
-        foreach ($cluster as $page) {
-            if (($page['id'] ?? '') === $pageId) {
-                return $cluster;
-            }
-        }
+  foreach ($clusters as $cluster) {
+    foreach ($cluster['pages'] as $page) {
+      if ($page['id'] === $pageId) return $cluster;
     }
+  }
 
-    return [];
+  return [];
 }
 
 function cluster_neighbor_links(array $cluster, string $pageId, int $limit): array {
@@ -268,60 +302,4 @@ function cluster_neighbor_links(array $cluster, string $pageId, int $limit): arr
     $index = array_search($pageId, array_column($cluster, 'id'), true);
     $start = max(0, min($index - intdiv($limit, 2), count($links) - $limit));
     return array_slice($links, $start, $limit);
-}
-
-function series_cluster_key(array $cluster): string {
-    // Distinguish literal hyphens from word separators in full-title URLs.
-    return strtr(strtolower(series_cluster_title($cluster)), ['~' => '~~', '-' => '~-', ' ' => '-']);
-}
-
-function series_cluster_title(array $cluster): string {
-    return (string)($cluster[0]['_series_title'] ?? '');
-}
-
-function series_heading_name(string $title, string $category): string {
-    $seriesName = trim(normalize_game_series_title($title));
-    $categoryName = trim(normalize_game_series_title($category));
-    if ($categoryName === $seriesName || strpos($categoryName, $seriesName . ' ') === 0) {
-        return $category;
-    }
-
-    return $title . ' ' . $category;
-}
-
-function find_game_cluster_for_series_key(array $clusters, string $seriesKey): array {
-    $seriesKey = strtolower(trim($seriesKey));
-
-    if ($seriesKey === '') {
-        return [];
-    }
-
-    foreach ($clusters as $cluster) {
-        if (series_cluster_key($cluster) === $seriesKey) {
-            return $cluster;
-        }
-    }
-
-    return [];
-}
-
-function build_game_series_categories(array $clusters, string $categoryId): array {
-    $categories = [];
-
-    foreach ($clusters as $cluster) {
-        $key = series_cluster_key($cluster);
-
-        if ($key === '') {
-            continue;
-        }
-
-        $categories[] = [
-            'title' => series_cluster_title($cluster),
-            'url' => '/?c=' . rawurlencode($categoryId) . '&t=' . rawurlencode($key),
-        ];
-    }
-
-    usort($categories, fn($a, $b) => strcasecmp($a['title'], $b['title']));
-
-    return $categories;
 }
