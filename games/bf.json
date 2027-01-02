@@ -6,7 +6,8 @@
 "title": "Tapdoku: Logic Puzzle",
 "iframe": "https://html5.gamedistribution.com/bf768c50a9374d6c9e99fcde5433e6ff/",
 "categories": ["Puzzle", "Casual"],
-"creator": "MALPA GAMES LTD"
+"creator": "MALPA GAMES LTD",
+"description": "In Tapdoku: Logic Puzzle, every row, column and colored region needs exactly one animal. Leave space between animals, since even two squares that meet at a corner are too close.\n\nClick or tap a square once to mark it with an X and again to erase the mark. Double-click or double-tap to place an animal. A wrong placement costs one life.\n\nLook for a region where all the possible squares lie in the same row. You can cross out the rest of that row even before you know which square in the region will hold the animal."
 },
 {
 "id": "bf939f411ad5478aab10f5f423c330d1",
