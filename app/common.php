@@ -168,7 +168,7 @@ function load_site_index(): array {
   $index = [
     'site' => [
       'title' => 'Free Online Games',
-      'description' => 'Play free online games with no in-game ads. Explore original racing, puzzle, and sports games from G55.CO, all free to embed on your website.',
+      'description' => 'Play free online games on G55.CO. Browse 26 categories, from puzzles to racing, or find the next game in your favorite series. No downloads needed.',
     ],
     'categories' => $categories,
   ];
