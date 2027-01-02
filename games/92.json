@@ -1,6 +1,15 @@
 {
 "pages": [
 {
+"id": "92e13d147e6d4379867e318c70f12800",
+"published": "2022-08-15T11:14:27.030Z",
+"title": "Sudoku Master",
+"iframe": "https://html5.gamedistribution.com/92e13d147e6d4379867e318c70f12800/",
+"categories": ["Puzzle", "Casual"],
+"creator": "MALPA GAMES LTD",
+"description": "Sudoku Master challenges you to complete a 9×9 grid using the digits 1 through 9. Each digit must appear exactly once in every row, every column, and each of the nine 3×3 boxes. Solve puzzles at different difficulty levels to build your rating.\n\nTry starting with a row that has only two gaps. If the missing digits are 3 and 7 and one gap sits in a column that already contains a 7, that gap must take the 3. You can now place the 7 in the other gap."
+},
+{
 "id": "9277085b82634a24ad115656b8435899",
 "published": "2026-12-05T14:50:11.030Z",
 "title": "Rustlight",
